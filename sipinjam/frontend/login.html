@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - SiPinjam Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <section class="auth-hero">
+    <div class="brand"><span class="logo">S</span> SiPinjam Lab</div>
+    <h1>Pinjam alat laboratorium tanpa antre dan tanpa buku catatan.</h1>
+    <p>Ajukan peminjaman dari mana saja, pantau persetujuan, dan lihat stok alat secara langsung.</p>
+    <span class="pill">Stok alat selalu terbarui</span>
+  </section>
+  <section class="auth-card">
+    <form id="form">
+      <h2>Selamat datang kembali</h2>
+      <p class="sub">Masuk untuk melanjutkan ke dashboard.</p>
+      <div id="alert" class="alert"></div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" placeholder="nama@email.com" required></div>
+      <div class="field"><label for="password">Kata sandi</label><input class="input" id="password" type="password" placeholder="Minimal 6 karakter" required></div>
+      <div class="row-between">
+        <label class="check"><input type="checkbox" id="remember" checked> Ingat saya</label>
+        <a href="#" onclick="alert('Fitur lupa kata sandi belum tersedia.');return false;">Lupa kata sandi?</a>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">MASUK</button>
+      <p class="switch">Belum punya akun? <a href="register.html">Daftar</a></p>
+    </form>
+  </section>
+</div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+  if (Api.token()) location.href = "dashboard.html";
+  document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const r = await Api.post("/api/login", { email: email.value, password: password.value });
+      localStorage.setItem("sp_token", r.token); localStorage.setItem("sp_user", JSON.stringify(r.user));
+      location.href = "dashboard.html";
+    } catch (x) { showAlert(document.getElementById("alert"), x.message, false); }
+  });
+</script>
+</body>
+</html>

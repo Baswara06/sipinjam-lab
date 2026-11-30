@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - SiPinjam Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">S</span> SiPinjam Lab</div>
+    <div class="nav-item active" data-view="home">Beranda</div>
+    <div class="nav-item" data-view="alat">Alat</div>
+    <div class="nav-item admin-only" data-view="mhs">Mahasiswa</div>
+    <div class="nav-item" data-view="pinjam">Peminjaman</div>
+    <div class="nav-item" data-view="profile">Profil</div>
+    <div class="nav-spacer"></div>
+    <div class="nav-item" id="logout">Keluar</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <h2 id="title">Beranda</h2>
+      <input class="input search" id="search" placeholder="Cari alat..." style="display:none">
+      <div class="avatar" id="avatar">?</div>
+      <div class="who"><b id="uname">-</b><br><small id="urole">-</small></div>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

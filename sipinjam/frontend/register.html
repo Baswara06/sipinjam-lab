@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar - SiPinjam Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <section class="auth-hero">
+    <div class="brand"><span class="logo">S</span> SiPinjam Lab</div>
+    <h1>Buat akun mahasiswa, mulai meminjam dalam semenit.</h1>
+    <p>Daftar dengan NIM, ajukan peminjaman alat, dan pantau statusnya.</p>
+    <span class="pill">Gratis untuk mahasiswa</span>
+  </section>
+  <section class="auth-card">
+    <form id="form">
+      <h2>Buat akun baru</h2>
+      <p class="sub">Isi data di bawah ini untuk mendaftar.</p>
+      <div id="alert" class="alert"></div>
+      <div class="field"><label for="name">Nama lengkap</label><input class="input" id="name" required></div>
+      <div class="field"><label for="nim">NIM</label><input class="input" id="nim" placeholder="103012400xxx"></div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" required></div>
+      <div class="field"><label for="phone">Nomor telepon</label><input class="input" id="phone" type="tel" placeholder="08xxxxxxxxxx"></div>
+      <div class="field"><label for="password">Kata sandi</label><input class="input" id="password" type="password" minlength="6" required></div>
+      <div class="field"><label for="password2">Konfirmasi kata sandi</label><input class="input" id="password2" type="password" minlength="6" required></div>
+      <label class="check" style="margin-bottom:16px"><input type="checkbox" id="agree" required> Saya menyetujui syarat dan ketentuan</label>
+      <button class="btn btn-primary btn-block" type="submit">DAFTAR</button>
+      <p class="switch">Sudah punya akun? <a href="login.html">Masuk</a></p>
+    </form>
+  </section>
+</div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+  document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const a = document.getElementById("alert");
+    if (password.value !== password2.value) return showAlert(a, "Konfirmasi kata sandi tidak sama.", false);
+    try {
+      await Api.post("/api/register", { name: name.value, nim: nim.value, email: email.value, phone: phone.value, password: password.value });
+      showAlert(a, "Pendaftaran berhasil. Mengalihkan ke halaman masuk...", true);
+      setTimeout(() => (location.href = "login.html"), 1200);
+    } catch (x) { showAlert(a, x.message, false); }
+  });
+</script>
+</body>
+</html>
