@@ -17,7 +17,9 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONT_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
-DATA_FILE = os.environ.get("DATA_FILE", os.path.join(BASE_DIR, "data.json"))
+# Di Vercel hanya folder /tmp yang boleh ditulis (dan isinya bisa hilang sewaktu-waktu).
+DEFAULT_DATA_FILE = "/tmp/data.json" if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "data.json")
+DATA_FILE = os.environ.get("DATA_FILE", DEFAULT_DATA_FILE)
 SECRET_KEY = os.environ.get("SECRET_KEY", "ganti-di-produksi")
 TOKEN_TTL = 60 * 60 * 8  # 8 jam
 
