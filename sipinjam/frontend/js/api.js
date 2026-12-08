@@ -3,12 +3,19 @@ const Api = {
   token: () => localStorage.getItem("sp_token"),
   user: () => JSON.parse(localStorage.getItem("sp_user") || "null"),
   async call(method, path, body) {
-    const headers = { "Content-Type": "application/json" };
-    if (Api.token()) headers.Authorization = "Bearer " + Api.token();
-    const res = await fetch(window.API_BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
-    const data = await res.json().catch(() => ({}));
-    if (res.status === 401 && !path.startsWith("/api/login")) { Api.logout(); }
-    if (!res.ok) throw new Error(data.error || "Terjadi kesalahan (" + res.status + ")");
+    let status, data;
+    if (window.DEMO_MODE) {
+      // Mode demo (Vercel): permintaan dijawab oleh mock-api.js di browser.
+      ({ status, data } = await MockApi.request(method, path, body, Api.token()));
+    } else {
+      const headers = { "Content-Type": "application/json" };
+      if (Api.token()) headers.Authorization = "Bearer " + Api.token();
+      const res = await fetch(window.API_BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      status = res.status;
+      data = await res.json().catch(() => ({}));
+    }
+    if (status === 401 && !path.startsWith("/api/login")) { Api.logout(); }
+    if (status >= 400) throw new Error(data.error || "Terjadi kesalahan (" + status + ")");
     return data;
   },
   get: (p) => Api.call("GET", p),

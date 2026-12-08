@@ -12,6 +12,7 @@
     <h1>Pinjam alat laboratorium tanpa antre dan tanpa buku catatan.</h1>
     <p>Ajukan peminjaman dari mana saja, pantau persetujuan, dan lihat stok alat secara langsung.</p>
     <span class="pill">Stok alat selalu terbarui</span>
+    <a class="hero-link" href="anggota.html">Kenali tim kami &rarr;</a>
   </section>
   <section class="auth-card">
     <form id="form">
@@ -26,13 +27,21 @@
       </div>
       <button class="btn btn-primary btn-block" type="submit">MASUK</button>
       <p class="switch">Belum punya akun? <a href="register.html">Daftar</a></p>
+      <div class="demo-note" id="demo-note">
+        <b>Mode demo</b> — data tersimpan di browser Anda.<br>
+        Admin: <code>admin@sipinjam.id</code> / <code>admin123</code><br>
+        Mahasiswa: <code>budi@student.telkomuniversity.ac.id</code> / <code>budi123</code>
+      </div>
+      <p class="switch"><a href="anggota.html">Lihat profil tim pengembang &rarr;</a></p>
     </form>
   </section>
 </div>
 <script src="js/config.js"></script>
+<script src="js/mock-api.js"></script>
 <script src="js/api.js"></script>
 <script>
   if (Api.token()) location.href = "dashboard.html";
+  if (!window.DEMO_MODE) document.getElementById("demo-note").style.display = "none";
   document.getElementById("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {

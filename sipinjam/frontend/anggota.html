@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tim Pengembang - SiPinjam Lab</title>
+  <meta name="description" content="Profil anggota Kelompok SAMSUL ULUM (IF-48-07), pengembang SiPinjam Lab.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .team-page { min-height: 100vh; background: var(--bg); }
+    .team-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .team-hero { background: linear-gradient(150deg, var(--primary) 0%, #1E3A8A 100%); color: #fff; padding: 64px 48px 120px; position: relative; overflow: hidden; }
+    .team-hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(249,115,22,.25); }
+    .team-hero .eyebrow { display: inline-block; background: var(--secondary); padding: 5px 14px; border-radius: 99px; font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+    .team-hero h1 { font-size: 42px; line-height: 1.15; margin: 18px 0 12px; max-width: 640px; }
+    .team-hero p { opacity: .85; max-width: 560px; font-size: 15px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .meta-chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 6px 14px; border-radius: 99px; font-size: 13px; }
+    .team-wrap { max-width: 1040px; margin: -80px auto 0; padding: 0 24px 56px; position: relative; z-index: 1; }
+    .members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .member { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(15,23,42,.08); display: flex; flex-direction: column; gap: 16px; }
+    .member-head { display: flex; align-items: center; gap: 16px; }
+    .photo { width: 84px; height: 84px; border-radius: 20px; flex-shrink: 0; display: grid; place-items: center; font: 800 28px var(--font-head); color: #fff; overflow: hidden; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo.blue { background: linear-gradient(135deg, var(--primary), #1E3A8A); }
+    .photo.orange { background: linear-gradient(135deg, var(--secondary), #C2410C); }
+    .member h2 { font-size: 20px; line-height: 1.25; }
+    .member .role { color: var(--secondary); font-weight: 600; font-size: 13px; margin-top: 2px; }
+    .info { display: grid; grid-template-columns: 110px 1fr; row-gap: 8px; font-size: 13.5px; padding: 14px 16px; background: var(--bg); border-radius: 10px; }
+    .info dt { color: var(--muted); } .info dd { margin: 0; font-weight: 600; }
+    .member p.bio { color: #334155; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #EFF6FF; color: var(--primary-dark); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+    .section-title { font-size: 22px; margin: 44px 0 16px; }
+    .about { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .stack { display: grid; gap: 10px; }
+    .stack-item { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: 13.5px; }
+    .stack-item span:first-child { color: var(--muted); }
+    .team-foot { text-align: center; color: var(--muted); font-size: 12.5px; padding: 24px; border-top: 1px solid var(--border); background: var(--surface); }
+    @media (max-width: 820px) {
+      .team-nav, .team-hero { padding-left: 22px; padding-right: 22px; }
+      .team-hero h1 { font-size: 30px; }
+      .members, .about { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="team-page">
+  <nav class="team-nav">
+    <a class="brand" href="login.html" style="color:var(--text)"><span class="logo">S</span> SiPinjam Lab</a>
+    <div style="display:flex;gap:10px">
+      <a class="btn btn-ghost btn-sm" href="dashboard.html">Dashboard</a>
+      <a class="btn btn-primary btn-sm" href="login.html">Masuk</a>
+    </div>
+  </nav>
+
+  <header class="team-hero">
+    <span class="eyebrow">Tim Pengembang</span>
+    <h1>Kelompok SAMSUL ULUM di balik SiPinjam Lab</h1>
+    <p>SiPinjam Lab adalah sistem peminjaman alat laboratorium berbasis web. Halaman ini memuat profil seluruh anggota kelompok yang membangun dan men-<i>deploy</i> aplikasi.</p>
+    <div class="meta-row">
+      <span class="meta-chip">Kelas IF-48-07</span>
+      <span class="meta-chip">CAK3EAB3 Komputasi Awan dan Terdistribusi</span>
+      <span class="meta-chip">Dosen: ISB</span>
+      <span class="meta-chip">S1 Informatika, Telkom University</span>
+    </div>
+  </header>
+
+  <main class="team-wrap">
+    <section class="members">
+      <article class="member">
+        <div class="member-head">
+          <div class="photo blue"><img src="img/raihan.jpg" alt="Foto Raihan Wendra Baswara" onerror="this.remove()">RW</div>
+          <div><h2>Raihan Wendra Baswara</h2><div class="role">Front-end &amp; Deployment</div></div>
+        </div>
+        <dl class="info">
+          <dt>NIM</dt><dd>103012400330</dd>
+          <dt>Kelas</dt><dd>IF-48-07</dd>
+          <dt>Program studi</dt><dd>S1 Informatika</dd>
+          <dt>Kontribusi</dt><dd>Tugas 12 Soal 1, 2, 3</dd>
+        </dl>
+        <p class="bio">Membangun antarmuka SiPinjam Lab, menyiapkan mode demo agar front-end dapat berjalan mandiri, dan men-<i>deploy</i> aplikasi ke Vercel.</p>
+        <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Vercel</span><span class="tag">Git &amp; GitHub</span></div>
+      </article>
+
+      <article class="member">
+        <div class="member-head">
+          <div class="photo orange"><img src="img/raffa.jpg" alt="Foto Achmad Raffa Adhiyaksa" onerror="this.remove()">AR</div>
+          <div><h2>Achmad Raffa Adhiyaksa</h2><div class="role">Analisis Layanan Cloud</div></div>
+        </div>
+        <dl class="info">
+          <dt>NIM</dt><dd>103012400200</dd>
+          <dt>Kelas</dt><dd>IF-48-07</dd>
+          <dt>Program studi</dt><dd>S1 Informatika</dd>
+          <dt>Kontribusi</dt><dd>Tugas 12 Soal 4, 5</dd>
+        </dl>
+        <p class="bio">Menganalisis peran fitur keamanan pada PaaS serta membandingkan model layanan PaaS dan IaaS untuk kebutuhan pengguna cloud.</p>
+        <div class="tags"><span class="tag">PaaS</span><span class="tag">IaaS</span><span class="tag">Keamanan Cloud</span></div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Tentang proyek</h2>
+    <section class="about">
+      <div class="card">
+        <h3>SiPinjam Lab</h3>
+        <p style="color:#334155">Mahasiswa dapat mengajukan peminjaman alat laboratorium, memantau status persetujuan, dan melihat stok alat secara langsung. Admin laboratorium mengelola data alat, data mahasiswa, serta menyetujui atau menolak peminjaman. Versi di Vercel berjalan dalam mode demo: seluruh data disimpan di browser pengunjung.</p>
+      </div>
+      <div class="card stack">
+        <h3>Teknologi</h3>
+        <div class="stack-item"><span>Front-end</span><span>HTML, CSS, JavaScript</span></div>
+        <div class="stack-item"><span>Back-end</span><span>Flask (Python)</span></div>
+        <div class="stack-item"><span>PaaS</span><span>Vercel</span></div>
+        <div class="stack-item"><span>Repositori</span><span><a href="https://github.com/Baswara06/sipinjam-lab" target="_blank" rel="noopener">GitHub</a></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="team-foot">&copy; 2026 Kelompok SAMSUL ULUM &middot; Tugas 12 PaaS &middot; Telkom University</footer>
+</div>
+</body>
+</html>

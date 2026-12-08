@@ -45,3 +45,14 @@ git clone <URL-REPO> && cd sipinjam && sudo bash scripts/deploy_ec2.sh
 bash scripts/sipinjam_monitor.sh 5 2
 ```
 Buka port 5000 di Security Group untuk mengakses aplikasi. Hapus (terminate) instance setelah dokumentasi selesai.
+
+## Deploy front-end di Vercel (Tugas 12 - PaaS)
+Vercel menyajikan folder `frontend/` sebagai situs statis. Karena back-end Flask tidak ikut di-deploy,
+front-end otomatis masuk **mode demo** saat dibuka dari domain `*.vercel.app`: permintaan API dijawab oleh
+`frontend/js/mock-api.js` (aturan sama dengan `backend/app.py`) dan data disimpan di `localStorage` browser.
+
+- Root Directory proyek Vercel: `sipinjam/frontend`
+- Framework Preset: `Other`, tanpa build command
+- `frontend/vercel.json`: clean URL, `/` diarahkan ke halaman masuk, dan header keamanan dasar
+- Halaman profil anggota: `/anggota`
+- Uji mode demo di lokal: `cd frontend && python -m http.server 8123`, lalu buka `http://localhost:8123/login.html?demo`
