@@ -2,6 +2,7 @@
 import os
 import tempfile
 
+os.environ["APP_ENV"] = "testing"
 os.environ["DATA_FILE"] = os.path.join(tempfile.mkdtemp(), "data.json")
 import app as lab  # noqa: E402
 

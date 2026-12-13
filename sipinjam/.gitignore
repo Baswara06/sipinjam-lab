@@ -1,5 +1,17 @@
+# Konfigurasi lokal berisi rahasia (Twelve-Factor: III. Config) - yang di-commit hanya .env.example
+.env
+.env.*
+!.env.example
+
+# Dependensi hasil instalasi (Twelve-Factor: II. Dependencies) - cukup deklarasinya yang di-commit
+.venv/
+venv/
+node_modules/
+
+# Berkas hasil generate dan data runtime
+frontend/js/env.js
+backend/data.json
+backend/data.json.tmp
 __pycache__/
 *.pyc
-.venv/
-backend/data.json
 *.log

@@ -1,2 +1,9 @@
-Flask>=3.0
-gunicorn>=22.0
+# Dependensi back-end SiPinjam Lab (Twelve-Factor: II. Dependencies).
+# Semua pustaka dideklarasikan eksplisit dengan versi dikunci (==) supaya
+# laptop pengembang, server EC2, dan Vercel memasang versi yang sama persis.
+# Pasang di dalam virtual environment:  pip install -r requirements.txt
+Flask==3.1.3
+Werkzeug==3.1.9
+itsdangerous==2.2.0
+python-dotenv==1.2.4
+gunicorn==27.0.1 ; sys_platform != "win32"

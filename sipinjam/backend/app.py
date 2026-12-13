@@ -15,13 +15,17 @@ from flask import Flask, jsonify, request, send_from_directory
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from werkzeug.security import check_password_hash, generate_password_hash
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-FRONT_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
-DATA_FILE = os.environ.get("DATA_FILE", os.path.join(BASE_DIR, "data.json"))
-SECRET_KEY = os.environ.get("SECRET_KEY", "ganti-di-produksi")
-TOKEN_TTL = 60 * 60 * 8  # 8 jam
+from config import get_config
+
+# Seluruh konfigurasi dibaca dari environment variable lewat config.py (Twelve-Factor: III. Config).
+CFG = get_config()
+FRONT_DIR = CFG.FRONTEND_DIR
+DATA_FILE = CFG.DATA_FILE
+SECRET_KEY = CFG.SECRET_KEY
+TOKEN_TTL = CFG.TOKEN_TTL
 
 app = Flask(__name__, static_folder=None)
+app.config.from_object(CFG)
 signer = URLSafeTimedSerializer(SECRET_KEY)
 lock = threading.Lock()
 # Alur status peminjaman: Menunggu -> Dipinjam -> Kembali, atau Menunggu -> Ditolak
@@ -87,7 +91,12 @@ def next_id(table):
 # --------------------------------------------------------------- util / auth
 @app.after_request
 def add_cors(resp):
-    resp.headers["Access-Control-Allow-Origin"] = "*"
+    origin = request.headers.get("Origin", "")
+    if "*" in CFG.CORS_ORIGINS:
+        resp.headers["Access-Control-Allow-Origin"] = "*"
+    elif origin in CFG.CORS_ORIGINS:
+        resp.headers["Access-Control-Allow-Origin"] = origin
+        resp.headers["Vary"] = "Origin"
     resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
     resp.headers["X-Served-By"] = socket.gethostname()
@@ -141,7 +150,8 @@ def need_admin(fn):
 @app.get("/api/health")
 def health():
     # Dipakai load balancer sebagai health check; juga menunjukkan instance mana yang melayani.
-    return jsonify({"status": "ok", "instance": socket.gethostname(), "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+    return jsonify({"status": "ok", "env": CFG.APP_ENV, "instance": socket.gethostname(),
+                    "time": time.strftime("%Y-%m-%d %H:%M:%S")})
 
 
 # --------------------------------------------------------------- auth routes
@@ -458,15 +468,18 @@ def summary(user):
 # -------------------------------------------- (opsional) sajikan front-end
 @app.get("/")
 def root():
+    if not CFG.SERVE_FRONTEND:
+        return err("Front-end disajikan terpisah.", 404)
     return send_from_directory(FRONT_DIR, "login.html")
 
 
 @app.get("/<path:path>")
 def static_files(path):
-    if path.startswith("api/"):
+    if path.startswith("api/") or not CFG.SERVE_FRONTEND:
         return err("Endpoint tidak ditemukan.", 404)
     return send_from_directory(FRONT_DIR, path)
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
+    print(f"SiPinjam Lab [{CFG.APP_ENV}] berjalan di http://{CFG.HOST}:{CFG.PORT}")
+    app.run(host=CFG.HOST, port=CFG.PORT, debug=CFG.DEBUG)

@@ -1,2 +1,5 @@
-Flask>=3.0
-gunicorn>=22.0
+# Dipakai Vercel untuk fungsi api/index.py. Isinya harus sama dengan backend/requirements.txt.
+Flask==3.1.3
+Werkzeug==3.1.9
+itsdangerous==2.2.0
+python-dotenv==1.2.4
